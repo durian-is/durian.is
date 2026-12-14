@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durian · Code review on the Claude you already pay for</title>
+<meta name="description" content="Your Claude limits reset every week, used or not. Durian spends them reviewing your pull requests, on your own machine.">
+<meta property="og:title" content="Durian">
+<meta property="og:description" content="Your Claude limits reset every week, used or not. Durian spends them reviewing your pull requests.">
+<meta property="og:url" content="https://durian.is/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Departure Mono: SIL Open Font License, /DepartureMono-LICENSE.txt.
+   A pixel font, crisp at multiples of 11px. */
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/fonts/DepartureMono-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --bg: #fafafa;
+  --fg: #0a0a0a;
+  --muted: #6b6b68;
+  --line: #e3e3e0;
+  --mono: "Departure Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0a0a0a; --fg: #fafafa; --muted: #9a9a96; --line: #262624; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; }
+.brand svg { width: 28px; height: 28px; }
+.brand rect { fill: var(--fg); }
+.brand path { stroke: var(--bg); }
+h1 {
+  font: 400 33px/1.2 var(--mono);
+  margin: 96px 0 0;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+@media (min-width: 640px) { h1 { font-size: 44px; } }
+.lead { font-size: 20px; margin: 28px 0 0; max-width: 34em; }
+.sting { color: var(--muted); margin: 12px 0 0; }
+ul { list-style: none; padding: 0; margin: 72px 0 0; border-top: 1px solid var(--line); }
+li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+li b { font-weight: 600; }
+footer { margin-top: 72px; color: var(--muted); font-size: 15px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer .soon { font-family: var(--mono); font-size: 15px; color: var(--fg); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M8 25H24M12.5 20.5c2.2 -1.5 2.2 -3 0 -4.5s-2.2 -3 0 -4.5s2.2 -3 0 -4.5M19.5 20.5c2.2 -1.5 2.2 -3 0 -4.5s-2.2 -3 0 -4.5s2.2 -3 0 -4.5" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Durian
+  </div>
+
+  <h1>Your Claude limits reset every week. Whatever you didn’t use is gone.</h1>
+
+  <p class="lead">Durian spends it on code review. Every pull request, reviewed on your own machine, on the Claude subscription you already pay for.</p>
+  <p class="sting">Meanwhile, whatever slips past review ships.</p>
+
+  <ul>
+    <li><b>Many angles, then proof.</b> Several passes look at the change from different sides. Each finding is checked against the code before it’s posted. If it doesn’t hold up, you never see it.</li>
+    <li><b>It follows up.</b> On every push it re-checks what it found and resolves the threads you fixed.</li>
+    <li><b>It sees the bigger picture.</b> Contracts between your repos, and an architecture drifting the wrong way over time.</li>
+    <li><b>It runs at home.</b> Docker Compose on your box. No SaaS in the middle, nothing to sign up for.</li>
+  </ul>
+
+  <footer>
+    <span class="soon">Open source soon.</span>
+    <span>It already reviews every PR I open.</span>
+  </footer>
+</main>
+</body>
+</html>
