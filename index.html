@@ -57,6 +57,11 @@ h1 {
   margin: 96px 0 0;
   letter-spacing: -0.01em;
   text-wrap: balance;
+  /* Departure Mono has no bold, and a synthetic bold smears the pixels.
+     A 1px shadow thickens strokes and stays crisp. A shadow of one font
+     pixel (1em / 11) fills the one-pixel counters, so keep it at 1px. */
+  text-shadow: 1px 0 0 currentColor;
+  font-synthesis: none;
 }
 @media (min-width: 640px) { h1 { font-size: 44px; } }
 .lead { font-size: 20px; margin: 28px 0 0; max-width: 34em; }
